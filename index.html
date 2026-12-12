@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#2C1A12">
+
+  <title>Lishus Brew | Coffee, Chai & Shakes in Hostel City Islamabad</title>
+
+  <meta name="description" content="Explore freshly brewed coffee, Spanish Latte, Nutella Cold Brew, velvety chai and shakes at Lishus Brew in Hostel City, Islamabad. Order via WhatsApp.">
+
+  <meta property="og:title" content="Lishus Brew | Your Hostel City Coffee Spot">
+  <meta property="og:description" content="Coffee, chai and shakes made with care in Hostel City, Islamabad. Browse the menu and order on WhatsApp.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Lishus Brew",
+    "description": "Coffee, chai and shakes in Hostel City, Islamabad.",
+    "telephone": "+923709626044",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Lane 10, Street 2, Hostel City",
+      "addressLocality": "Islamabad",
+      "addressCountry": "PK"
+    },
+    "sameAs": [
+      "https://www.instagram.com/lishusbrew/?hl=en#"
+    ]
+  }
+  </script>
+
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+
+      <a class="brand" href="#home">
+        ☕ Lishus <span>Brew</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#location">Location</a>
+
+        <a
+          href="https://www.instagram.com/lishusbrew/?hl=en#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram ↗
+        </a>
+
+        <a
+          class="search-shortcut"
+          href="#menu-search"
+          aria-label="Search the menu"
+        >
+          ⌕ <span>Search</span>
+        </a>
+      </div>
+
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+      <div class="wrap hero-grid">
+
+        <div class="hero-copy">
+
+          <span class="eyebrow">
+            HANDCRAFTED SIPS • HOSTEL CITY, ISLAMABAD
+          </span>
+
+          <h1>
+            Good coffee.<br>
+            <em>Better moments.</em>
+          </h1>
+
+          <p class="lead">
+            Your cozy little coffee stop for rich brews,
+            comforting chai and sweet shakes.
+          </p>
+
+          <p>
+            Lishus Brew is founded and run by a passionate
+            12th-grade Pre-Medical student bringing freshly
+            brewed coffee, velvety chai, and shakes to Hostel City.
+          </p>
+
+          <div class="actions">
+
+            <a class="btn primary" href="#menu">
+              Explore Menu ↓
+            </a>
+
+            <a
+              class="btn outline-light"
+              href="https://www.instagram.com/lishusbrew/?hl=en#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Follow on Instagram ↗
+            </a>
+
+          </div>
+
+          <p
+            class="status"
+            id="business-status"
+            role="status"
+          >
+            ● Taking pre-orders
+          </p>
+
+        </div>
+
+        <div class="hero-visual">
+
+          <div class="portrait-frame">
+
+            <img
+              src="profile.png"
+              alt="Portrait of the Lishus Brew founder"
+              onerror="this.style.display='none';this.parentElement.classList.add('missing-image')"
+            >
+
+          </div>
+
+          <div class="hero-stamp">
+            BREWED WITH<br>
+            <strong>♥</strong><br>
+            CARE
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="section menu-section" id="menu">
+
+      <div class="wrap">
+
+        <span class="eyebrow dark">
+          FIND YOUR FAVORITE
+        </span>
+
+        <div class="section-heading">
+
+          <div>
+            <h2>The menu</h2>
+
+            <p>
+              From your first sip of chai to your
+              late-night coffee craving.
+            </p>
+          </div>
+
+          <span
+            class="menu-count"
+            id="menu-count"
+            aria-live="polite"
+          >
+            15 drinks
+          </span>
+
+        </div>
+
+        <!-- SEARCH AND SORT -->
+        <div class="menu-tools">
+
+          <div class="search-wrap">
+
+            <label for="menu-search">
+              Search drinks
+            </label>
+
+            <input
+              id="menu-search"
+              type="search"
+              placeholder="Try Spanish Latte or chai…"
+              autocomplete="off"
+            >
+
+          </div>
+
+          <div class="sort-wrap">
+
+            <label for="sort-menu">
+              Sort by price
+            </label>
+
+            <select id="sort-menu">
+              <option value="default">Default</option>
+              <option value="asc">Low to High</option>
+              <option value="desc">High to Low</option>
+            </select>
+
+          </div>
+
+        </div>
+
+        <!-- CATEGORY FILTERS -->
+        <div
+          class="filters"
+          id="filters"
+          role="group"
+          aria-label="Filter menu by category"
+        >
+
+          <button
+            class="chip active"
+            type="button"
+            data-category="All"
+            aria-pressed="true"
+          >
+            All
+          </button>
+
+          <button
+            class="chip"
+            type="button"
+            data-category="Cold Coffee"
+            aria-pressed="false"
+          >
+            Cold Coffee
+          </button>
+
+          <button
+            class="chip"
+            type="button"
+            data-category="Hot Coffee"
+            aria-pressed="false"
+          >
+            Hot Coffee
+          </button>
+
+          <button
+            class="chip"
+            type="button"
+            data-category="Tea"
+            aria-pressed="false"
+          >
+            Tea
+          </button>
+
+          <button
+            class="chip"
+            type="button"
+            data-category="Shakes"
+            aria-pressed="false"
+          >
+            Shakes
+          </button>
+
+        </div>
+
+        <!-- DYNAMIC PRODUCT CARDS -->
+        <div
+          id="product-grid"
+          class="product-grid"
+          aria-live="polite"
+        ></div>
+
+        <p
+          id="no-results"
+          class="empty"
+          hidden
+        >
+          No drinks found. Try another search or category.
+        </p>
+
+        <!-- ORIGINAL MENU IMAGE -->
+        <details class="original-menu">
+
+          <summary>
+            View the original printed menu
+          </summary>
+
+          <img
+            src="Menu.jpeg"
+            alt="Lishus Brew printed menu with coffee, tea and shake prices"
+            loading="lazy"
+          >
+
+        </details>
+
+      </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section about-section" id="about">
+
+      <div class="wrap about-grid">
+
+        <div>
+
+          <span class="eyebrow">
+            A LITTLE ABOUT US
+          </span>
+
+          <h2>
+            Made for the love of a good sip.
+          </h2>
+
+          <p>
+            At Lishus Brew, the Spanish Latte is smooth and
+            indulgent, the Nutella Cold Brew brings a
+            chocolatey twist, and the Velvety Chai offers
+            comfort in every cup.
+          </p>
+
+          <p>
+            We focus on quality ingredients, thoughtfully
+            prepared drinks and student-friendly pricing.
+
+            Curious about combos or hostel delivery?
+            Send us a message to ask what's possible.
+          </p>
+
+          <a
+            class="btn caramel"
+            href="https://wa.me/923709626044?text=Assalam-o-Alaikum%20Lishus%20Brew!%20I%20would%20like%20to%20enquire%20about%20combos%20or%20hostel%20delivery."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ask on WhatsApp ↗
+          </a>
+
+        </div>
+
+        <div class="about-card">
+
+          <span>✦</span>
+
+          <h3>
+            Small batch spirit.<br>
+            Big coffee energy.
+          </h3>
+
+          <p>
+            Fresh flavors, friendly prices and a spot
+            for every kind of coffee break.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- LOCATION SECTION -->
+    <section class="section location-section" id="location">
+
+      <div class="wrap">
+
+        <span class="eyebrow dark">
+          COME FIND US
+        </span>
+
+        <h2>
+          Right around the corner.
+        </h2>
+
+        <p>
+          Hostel City, Lane 10, Street 2, Islamabad
+        </p>
+
+        <div class="location-grid">
+
+          <!-- GOOGLE MAP -->
+          <div class="map-box">
+
+            <iframe
+              title="Map showing Hostel City, Lane 10, Street 2, Islamabad"
+              src="https://www.google.com/maps?q=Hostel%20City%2C%20Lane%2010%2C%20Street%202%2C%20Islamabad&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+
+          </div>
+
+          <!-- CONTACT INFORMATION -->
+          <div class="contact-card">
+
+            <h3>
+              Let's talk coffee.
+            </h3>
+
+            <p>
+              Have a question, craving or order in mind?
+              We'd love to hear from you.
+            </p>
+
+            <p>
+              <strong>Address</strong><br>
+              Hostel City, Lane 10, Street 2, Islamabad
+            </p>
+
+            <p>
+              <strong>WhatsApp</strong><br>
+
+              <a
+                href="https://wa.me/923709626044"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                03709626044
+              </a>
+            </p>
+
+            <div class="contact-actions">
+
+              <a
+                class="btn primary"
+                href="https://www.google.com/maps/dir/?api=1&destination=Hostel%20City%2C%20Lane%2010%2C%20Street%202%2C%20Islamabad"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Get Live Directions ↗
+              </a>
+
+              <a
+                class="btn secondary"
+                href="https://wa.me/923709626044"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp ↗
+              </a>
+
+              <a
+                class="text-link"
+                href="https://www.instagram.com/lishusbrew/?hl=en#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                See us on Instagram ↗
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="wrap footer-inner">
+
+      <div>
+
+        <a class="brand" href="#home">
+          ☕ Lishus <span>Brew</span>
+        </a>
+
+        <p>
+          © <span id="year"></span> Lishus Brew.
+          Crafted with care in Islamabad.
+        </p>
+
+      </div>
+
+      <div>
+
+        <a
+          href="https://www.instagram.com/lishusbrew/?hl=en#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram
+        </a>
+
+        ·
+
+        <a
+          href="https://wa.me/923709626044"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
+
+        <p>
+
+          <a
+            href="https://nasiriqbalkhattak.github.io/nasir-portfolio/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Designed &amp; Developed by Nasir Iqbal Khattak
+          </a>
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- FLOATING CART BUTTON -->
+  <button
+    class="cart-fab"
+    id="cart-toggle"
+    type="button"
+    aria-controls="cart-drawer"
+    aria-expanded="false"
+  >
+    🛍 Cart
+    <span id="cart-count">0</span>
+  </button>
+
+  <!-- CART BACKDROP -->
+  <div
+    class="drawer-backdrop"
+    id="drawer-backdrop"
+    hidden
+  ></div>
+
+  <!-- SHOPPING CART DRAWER -->
+  <aside
+    class="cart-drawer"
+    id="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-title"
+    aria-hidden="true"
+    inert
+  >
+
+    <div class="drawer-head">
+
+      <h2 id="cart-title">
+        Your order
+      </h2>
+
+      <button
+        type="button"
+        class="icon-button"
+        id="cart-close"
+        aria-label="Close cart"
+      >
+        ✕
+      </button>
+
+    </div>
+
+    <!-- CART ITEMS -->
+    <div
+      id="cart-items"
+      class="cart-items"
+    ></div>
+
+    <!-- CART TOTAL -->
+    <div class="drawer-foot">
+
+      <div class="total">
+
+        <strong>Total</strong>
+
+        <strong id="cart-total">
+          Rs. 0
+        </strong>
+
+      </div>
+
+      <button
+        type="button"
+        id="checkout"
+        class="btn primary full"
+      >
+        Send order on WhatsApp ↗
+      </button>
+
+      <p class="fine-print">
+        Your order is sent as a WhatsApp message.
+        Availability will be confirmed there.
+      </p>
+
+    </div>
+
+  </aside>
+
+  <!-- NOTIFICATION TOAST -->
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+</body>
+</html>
