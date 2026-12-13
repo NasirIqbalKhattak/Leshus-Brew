@@ -1,21 +1,21 @@
 'use strict';
 const WHATSAPP = '923709626044';
 const menu = [
-  { id: 1, category: 'Cold Coffee', name: 'Spanish Latte', price: 300 },
-  { id: 2, category: 'Cold Coffee', name: 'Chocolate Spanish Latte', price: 350 },
-  { id: 3, category: 'Cold Coffee', name: 'Latte', price: 280 },
-  { id: 4, category: 'Cold Coffee', name: 'Nutella Cold Brew', price: 350 },
-  { id: 5, category: 'Cold Coffee', name: 'Signature', price: 400 },
-  { id: 6, category: 'Hot Coffee', name: 'Classic Cappuccino', sizes: { Small: 200, Large: 250 } },
-  { id: 7, category: 'Hot Coffee', name: 'Americano', sizes: { Small: 100, Large: 150 } },
-  { id: 8, category: 'Hot Coffee', name: 'Chocolate Latte', sizes: { Small: 250, Large: 300 } },
-  { id: 9, category: 'Hot Coffee', name: 'Signature Latte', sizes: { Small: 350, Large: 400 } },
-  { id: 10, category: 'Hot Coffee', name: 'Hot Chocolate', sizes: { Small: 250, Large: 300 } },
-  { id: 11, category: 'Tea', name: 'Velvety Chai', price: 120 },
-  { id: 12, category: 'Tea', name: 'Simple Chai', price: 100 },
-  { id: 13, category: 'Tea', name: 'Green Tea', price: 80 },
-  { id: 14, category: 'Shakes', name: 'Chocolate Shake', price: 250 },
-  { id: 15, category: 'Shakes', name: 'Strawberry Shake', price: 250 }
+  { id: 1, category: 'Cold Coffee', name: 'Spanish Latte', price: 300, image: 'spanish latte.jpeg' },
+  { id: 2, category: 'Cold Coffee', name: 'Chocolate Spanish Latte', price: 350, image: 'product-images/chocolate-spanish-latte.jpg' },
+  { id: 3, category: 'Cold Coffee', name: 'Latte', price: 280, image: 'hot latte.jpeg' },
+  { id: 4, category: 'Cold Coffee', name: 'Nutella Cold Brew', price: 350, image: 'iced gold brew.jpeg' },
+  { id: 5, category: 'Cold Coffee', name: 'Signature', price: 400, image: 'product-images/signature-cold-brew.jpg' },
+  { id: 6, category: 'Hot Coffee', name: 'Classic Cappuccino', sizes: { Small: 200, Large: 250 }, image: 'classic capuccino.jpeg' },
+  { id: 7, category: 'Hot Coffee', name: 'Americano', sizes: { Small: 100, Large: 150 }, image: 'product-images/americano.jpg' },
+  { id: 8, category: 'Hot Coffee', name: 'Chocolate Latte', sizes: { Small: 250, Large: 300 }, image: 'chocolate latte.jpeg' },
+  { id: 9, category: 'Hot Coffee', name: 'Signature Latte', sizes: { Small: 350, Large: 400 }, image: 'product-images/signature-latte.jpg' },
+  { id: 10, category: 'Hot Coffee', name: 'Hot Chocolate', sizes: { Small: 250, Large: 300 }, image: 'hot chochoate.jpeg' },
+  { id: 11, category: 'Tea', name: 'Velvety Chai', price: 120, image: 'product-images/velvety-chai.jpg' },
+  { id: 12, category: 'Tea', name: 'Simple Chai', price: 100, image: 'product-images/simple-chai.jpg' },
+  { id: 13, category: 'Tea', name: 'Green Tea', price: 80, image: 'product-images/green-tea.jpg' },
+  { id: 14, category: 'Shakes', name: 'Chocolate Shake', price: 250, image: 'chocolate shake.jpeg' },
+  { id: 15, category: 'Shakes', name: 'Strawberry Shake', price: 250, image: 'product-images/strawberry-shake.jpg' }
 ];
 // OWNER SETTINGS: Set both opening and closing to 'HH:MM' (24-hour local time),
 // e.g. '09:00'. Leave null until actual business hours are confirmed.
@@ -44,10 +44,15 @@ function renderMenu() {
   for (const item of matches) {
     const size = item.sizes ? (selectedSizes.get(item.id) || 'Small') : null;
     const card = document.createElement('article'); card.className = 'product-card'; card.dataset.id = String(item.id);
+    const media = document.createElement('div'); media.className = 'product-media';
+    const image = document.createElement('img'); image.src = item.image; image.alt = `${item.name}, ${item.category.toLocaleLowerCase()} drink`; image.loading = 'lazy';
+    const fallback = document.createElement('span'); fallback.className = 'media-fallback'; fallback.textContent = 'Image unavailable'; fallback.setAttribute('aria-hidden', 'true');
+    image.addEventListener('error', () => { media.classList.add('image-fallback'); image.hidden = true; });
+    media.append(image, fallback);
     const category = document.createElement('span'); category.className = 'category'; category.textContent = item.category;
     const heading = document.createElement('h3'); heading.textContent = item.name;
     const price = document.createElement('div'); price.className = 'price'; price.textContent = money(itemPrice(item, size));
-    card.append(category, heading, price);
+    card.append(media, category, heading, price);
     if (item.sizes) {
       const wrap = document.createElement('div'); wrap.className = 'size-control';
       const label = document.createElement('label'); label.htmlFor = `size-${item.id}`; label.textContent = 'Size';
