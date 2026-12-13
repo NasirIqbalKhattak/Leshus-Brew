@@ -1,5 +1,6 @@
 'use strict';
 const WHATSAPP = '923709626044';
+const ASSET_VERSION = '16499c8';
 const menu = [
   { id: 1, category: 'Cold Coffee', name: 'Spanish Latte', price: 300, image: 'spanish latte.jpeg' },
   { id: 2, category: 'Cold Coffee', name: 'Chocolate Spanish Latte', price: 350, image: 'product-images/chocolate-spanish-latte.jpg' },
@@ -45,7 +46,7 @@ function renderMenu() {
     const size = item.sizes ? (selectedSizes.get(item.id) || 'Small') : null;
     const card = document.createElement('article'); card.className = 'product-card'; card.dataset.id = String(item.id);
     const media = document.createElement('div'); media.className = 'product-media';
-    const image = document.createElement('img'); image.src = item.image; image.alt = `${item.name}, ${item.category.toLocaleLowerCase()} drink`; image.loading = 'lazy';
+    const image = document.createElement('img'); image.src = `${item.image}?v=${ASSET_VERSION}`; image.alt = `${item.name}, ${item.category.toLocaleLowerCase()} drink`; image.loading = 'lazy';
     const fallback = document.createElement('span'); fallback.className = 'media-fallback'; fallback.textContent = 'Image unavailable'; fallback.setAttribute('aria-hidden', 'true');
     image.addEventListener('error', () => { media.classList.add('image-fallback'); image.hidden = true; });
     media.append(image, fallback);
