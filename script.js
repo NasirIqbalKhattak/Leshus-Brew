@@ -1,21 +1,24 @@
 'use strict';
+// WhatsApp number in international format, without + or spaces.
 const WHATSAPP = '923709626044';
-const ASSET_VERSION = '16499c8';
+const COUNTER_BASE = 'https://abacus.jasoncameron.dev';
+const COUNTER_NAMESPACE = 'lishuscoffee.tech';
+const ASSET_VERSION = '16499cf';
 const menu = [
-  { id: 1, category: 'Cold Coffee', name: 'Spanish Latte', price: 300, image: 'spanish latte.jpeg' },
+  { id: 1, category: 'Cold Coffee', name: 'Spanish Latte', price: 300, image: 'product-images/spanish latte.jpeg' },
   { id: 2, category: 'Cold Coffee', name: 'Chocolate Spanish Latte', price: 350, image: 'product-images/chocolate-spanish-latte.jpg' },
-  { id: 3, category: 'Cold Coffee', name: 'Latte', price: 280, image: 'hot latte.jpeg' },
-  { id: 4, category: 'Cold Coffee', name: 'Nutella Cold Brew', price: 350, image: 'iced gold brew.jpeg' },
+  { id: 3, category: 'Cold Coffee', name: 'Latte', price: 280, image: 'product-images/hot latte.jpeg' },
+  { id: 4, category: 'Cold Coffee', name: 'Nutella Cold Brew', price: 350, image: 'product-images/iced gold brew.jpeg' },
   { id: 5, category: 'Cold Coffee', name: 'Signature', price: 400, image: 'product-images/signature-cold-brew.jpg' },
-  { id: 6, category: 'Hot Coffee', name: 'Classic Cappuccino', sizes: { Small: 200, Large: 250 }, image: 'classic capuccino.jpeg' },
+  { id: 6, category: 'Hot Coffee', name: 'Classic Cappuccino', sizes: { Small: 200, Large: 250 }, image: 'product-images/classic capuccino.jpeg' },
   { id: 7, category: 'Hot Coffee', name: 'Americano', sizes: { Small: 100, Large: 150 }, image: 'product-images/americano.jpg' },
-  { id: 8, category: 'Hot Coffee', name: 'Chocolate Latte', sizes: { Small: 250, Large: 300 }, image: 'chocolate latte.jpeg' },
+  { id: 8, category: 'Hot Coffee', name: 'Chocolate Latte', sizes: { Small: 250, Large: 300 }, image: 'product-images/chocolate latte.jpeg' },
   { id: 9, category: 'Hot Coffee', name: 'Signature Latte', sizes: { Small: 350, Large: 400 }, image: 'product-images/signature-latte.jpg' },
-  { id: 10, category: 'Hot Coffee', name: 'Hot Chocolate', sizes: { Small: 250, Large: 300 }, image: 'hot chochoate.jpeg' },
+  { id: 10, category: 'Hot Coffee', name: 'Hot Chocolate', sizes: { Small: 250, Large: 300 }, image: 'product-images/hot chochoate.jpeg' },
   { id: 11, category: 'Tea', name: 'Velvety Chai', price: 120, image: 'product-images/velvety-chai.jpg' },
   { id: 12, category: 'Tea', name: 'Simple Chai', price: 100, image: 'product-images/simple-chai.jpg' },
   { id: 13, category: 'Tea', name: 'Green Tea', price: 80, image: 'product-images/green-tea.jpg' },
-  { id: 14, category: 'Shakes', name: 'Chocolate Shake', price: 250, image: 'chocolate shake.jpeg' },
+  { id: 14, category: 'Shakes', name: 'Chocolate Shake', price: 250, image: 'product-images/chocolate shake.jpeg' },
   { id: 15, category: 'Shakes', name: 'Strawberry Shake', price: 250, image: 'product-images/strawberry-shake.jpg' }
 ];
 // OWNER SETTINGS: Set both opening and closing to 'HH:MM' (24-hour local time),
@@ -103,4 +106,81 @@ $('#menu-search').addEventListener('input', renderMenu); $('#sort-menu').addEven
 $('#filters').addEventListener('click', event => { const button = event.target.closest('button[data-category]'); if (!button) return; activeCategory = button.dataset.category; for (const chip of $('#filters').querySelectorAll('button')) { const active = chip === button; chip.classList.toggle('active', active); chip.setAttribute('aria-pressed', String(active)); } renderMenu(); });
 function parseHour(value) { if (typeof value !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) return null; const [h, m] = value.split(':').map(Number); return h * 60 + m; }
 function updateStatus() { const open = parseHour(BUSINESS_HOURS.opening), close = parseHour(BUSINESS_HOURS.closing); const badge = $('#business-status'); if (open === null || close === null || open === close) { badge.textContent = '● Taking pre-orders'; return; } const now = new Date(); const current = now.getHours() * 60 + now.getMinutes(); const isOpen = open < close ? (current >= open && current < close) : (current >= open || current < close); badge.textContent = isOpen ? '● Open now' : '● Currently closed · Pre-orders welcome'; }
-$('#year').textContent = new Date().getFullYear(); renderMenu(); renderCart(); updateStatus(); setInterval(updateStatus, 60000);
+const counterUrl = (action, name) => `${COUNTER_BASE}/${action}/${COUNTER_NAMESPACE}/${name}`;
+function setupLikeCounter(buttonSelector, countSelector, name, storageKey) {
+  const button = $(buttonSelector), label = $(countSelector);
+  let count = null, pending = false, clicked = false;
+  try {
+    clicked = localStorage.getItem(storageKey) === '1';
+    button.disabled = clicked;
+  } catch (storageError) { console.error(storageError); }
+  const showCount = value => { count = value; label.textContent = new Intl.NumberFormat().format(value); };
+  fetch(counterUrl('get', name)).then(async response => {
+    if (response.status === 404) { if (!pending) showCount(0); return; }
+    if (!response.ok) throw new Error(`${name} count request failed (${response.status}).`);
+    const result = await response.json(), value = Number(result.value);
+    if (!Number.isFinite(value)) throw new Error(`${name} counter returned an invalid count.`);
+    if (!pending) showCount(value);
+  }).catch(error => { if (!pending) label.textContent = '—'; console.error(error); });
+  button.addEventListener('click', async () => {
+    if (clicked || pending) return;
+    pending = true;
+    button.disabled = true;
+    const previous = count;
+    if (previous !== null) showCount(previous + 1);
+    button.classList.add('bump');
+    try {
+      const response = await fetch(counterUrl('hit', name));
+      if (!response.ok) throw new Error(`${name} increment failed (${response.status}).`);
+      const result = await response.json(), value = Number(result.value);
+      if (!Number.isFinite(value)) throw new Error(`${name} counter returned an invalid count.`);
+      showCount(value);
+      clicked = true;
+      try { localStorage.setItem(storageKey, '1'); }
+      catch (error) { console.error(error); toast('Count saved, but this browser could not save your vote.'); }
+    } catch (error) {
+      if (previous !== null) showCount(previous);
+      console.error(error);
+      toast('Could not save your vote. Please try again.');
+    } finally {
+      pending = false;
+      button.disabled = clicked;
+      setTimeout(() => button.classList.remove('bump'), 350);
+    }
+  });
+}
+setupLikeCounter('#star-button', '#star-count', 'stars', 'lishus-brew-starred');
+setupLikeCounter('#video-like-button', '#video-like-count', 'video-likes', 'lishus-brew-video-liked');
+const heroVideo = $('#hero-video'), muteButton = $('#video-mute');
+heroVideo.addEventListener('canplay', () => { muteButton.disabled = false; }, { once: true });
+function playHeroVideo() {
+  heroVideo.play().catch(error => { if (error.name !== 'AbortError') console.error('Video playback failed.', error); });
+}
+muteButton.addEventListener('click', () => {
+  heroVideo.muted = !heroVideo.muted;
+  muteButton.textContent = heroVideo.muted ? '🔇 Unmute' : '🔊 Mute';
+  muteButton.setAttribute('aria-label', heroVideo.muted ? 'Unmute video' : 'Mute video');
+  if (heroVideo.paused) playHeroVideo();
+});
+setTimeout(() => {
+  heroVideo.src = 'video (hero-section).mp4';
+  heroVideo.load();
+  playHeroVideo();
+}, 5000);
+async function updateVisitCount() {
+  const label = $('#visit-count'), badge = $('#visit-counter');
+  try {
+    const response = await fetch(counterUrl('hit', 'visits'));
+    if (!response.ok) throw new Error(`Visit counter request failed (${response.status}).`);
+    const result = await response.json();
+    const count = Number(result.value);
+    if (!Number.isFinite(count)) throw new Error('Visit counter returned an invalid count.');
+    label.textContent = `${new Intl.NumberFormat().format(count)} ${count === 1 ? 'Visit' : 'Visits'}`;
+    badge.classList.add('ready');
+  } catch (counterError) {
+    label.textContent = 'Visits unavailable';
+    badge.classList.add('ready');
+    console.error(counterError);
+  }
+}
+$('#year').textContent = new Date().getFullYear(); renderMenu(); renderCart(); updateStatus(); updateVisitCount(); setInterval(updateStatus, 60000);
