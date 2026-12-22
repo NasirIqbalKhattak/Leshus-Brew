@@ -14,7 +14,7 @@ const menu = [
   { id: 7, category: 'Hot Coffee', name: 'Americano', sizes: { Small: 100, Large: 150 }, image: 'product-images/americano.jpg' },
   { id: 8, category: 'Hot Coffee', name: 'Chocolate Latte', sizes: { Small: 250, Large: 300 }, image: 'product-images/chocolate latte.jpeg' },
   { id: 9, category: 'Hot Coffee', name: 'Signature Latte', sizes: { Small: 350, Large: 400 }, image: 'product-images/signature-latte.jpg' },
-  { id: 10, category: 'Hot Coffee', name: 'Hot Chocolate', sizes: { Small: 250, Large: 300 }, image: 'product-images/hot chochoate.jpeg' },
+  { id: 10, category: 'Hot Coffee', name: 'Hot Chocolate', sizes: { Small: 250, Large: 300 }, image: 'product-images/hot-chocolate.jpg' },
   { id: 11, category: 'Tea', name: 'Velvety Chai', price: 120, image: 'product-images/velvety-chai.jpg' },
   { id: 12, category: 'Tea', name: 'Simple Chai', price: 100, image: 'product-images/simple-chai.jpg' },
   { id: 13, category: 'Tea', name: 'Green Tea', price: 80, image: 'product-images/green-tea.jpg' },
